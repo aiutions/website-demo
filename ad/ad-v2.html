@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>BGH — BetterGrow Holding · 10s Brand Ad v2</title>
+<style>
+  /* ============================================================
+     BGH — BetterGrow Holding · 10 second kinetic brand ad
+     Palette from brand logo: plum #5B1F4B · orange #EB5E28 · off-white
+     Master timeline (seconds):
+       0.10 – 2.45  Beat 1  almonds      "Hand-picked at origin."
+       2.15 – 2.85  Wipe A (orange)
+       2.50 – 4.75  Beat 2  dates        "Graded to perfection."
+       4.45 – 5.15  Wipe B (orange)
+       4.80 – 7.00  Beat 3  souk         "Trusted across the Emirates."
+       6.60 – 7.30  Wipe C (orange)
+       6.95 – 10.0  Finale — BGH logo assembles + quality tagline
+     ============================================================ */
+  :root {
+    --plum: #5B1F4B;
+    --plum-deep: #46163A;
+    --orange: #EB5E28;
+    --orange-soft: #F2814F;
+    --paper: #FBF7F3;
+    --sans: 'Liberation Sans', 'DejaVu Sans', Arial, sans-serif;
+    --ease-out: cubic-bezier(.22, 1, .36, 1);
+    --ease-snap: cubic-bezier(.7, 0, .25, 1);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: var(--plum); font-family: var(--sans); }
+  .stage { position: relative; width: 100vw; height: 100vh; }
+
+  /* ------------------------------------------------ photo beats */
+  .beat { position: absolute; inset: 0; overflow: hidden; opacity: 0; }
+  .beat .ph { position: absolute; inset: -6%; width: 112%; height: 112%; }
+  .beat .ph img { width: 100%; height: 100%; object-fit: cover; }
+  .beat .scrim {
+    position: absolute; inset: 0;
+    background: linear-gradient(15deg, rgba(35, 8, 28, .82) 0%, rgba(35, 8, 28, .42) 38%, rgba(35, 8, 28, 0) 68%);
+  }
+  .copy { position: absolute; left: 7vw; bottom: 11vh; max-width: 72vw; color: var(--paper); }
+  .kick {
+    display: flex; align-items: center; gap: 1.6vh;
+    font-size: 2vh; font-weight: bold; letter-spacing: .55vh;
+    color: var(--orange-soft); text-transform: uppercase;
+    margin-bottom: 2.2vh;
+  }
+  .kick::before { content: ''; width: 6vh; height: .5vh; background: var(--orange); border-radius: 1vh; }
+  .head { font-size: 8.6vh; font-weight: bold; letter-spacing: -0.12vh; line-height: 1.04; }
+  .sub  { font-size: 2.7vh; margin-top: 2vh; color: rgba(251, 247, 243, .82); letter-spacing: .06vh; }
+
+  @keyframes beatIn   { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes beatOut  { from { opacity: 1; } to { opacity: 0; } }
+  @keyframes panL     { from { transform: translateX(2.6%) scale(1.04); } to { transform: translateX(-2.6%) scale(1.1); } }
+  @keyframes panR     { from { transform: translateX(-2.6%) scale(1.04); } to { transform: translateX(2.6%) scale(1.1); } }
+  @keyframes riseIn   { from { opacity: 0; transform: translateY(7vh); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes kickIn   { from { opacity: 0; transform: translateX(-4vh); } to { opacity: 1; transform: translateX(0); } }
+
+  .b1 { animation: beatIn .3s ease-out .10s forwards, beatOut .25s ease-in 2.55s forwards; }
+  .b2 { animation: beatIn .01s linear 2.50s forwards, beatOut .25s ease-in 4.85s forwards; }
+  .b3 { animation: beatIn .01s linear 4.80s forwards, beatOut .01s linear 7.05s forwards; }
+
+  .b1 .ph { animation: panL 2.6s linear .10s forwards; }
+  .b2 .ph { animation: panR 2.5s linear 2.50s forwards; }
+  .b3 .ph { animation: panL 2.4s linear 4.80s forwards; }
+
+  .b1 .kick { opacity: 0; animation: kickIn .5s var(--ease-out) .30s forwards; }
+  .b2 .kick { opacity: 0; animation: kickIn .5s var(--ease-out) 2.62s forwards; }
+  .b3 .kick { opacity: 0; animation: kickIn .5s var(--ease-out) 4.92s forwards; }
+
+  .b1 .head { opacity: 0; animation: riseIn .65s var(--ease-out) .42s forwards; }
+  .b2 .head { opacity: 0; animation: riseIn .65s var(--ease-out) 2.74s forwards; }
+  .b3 .head { opacity: 0; animation: riseIn .65s var(--ease-out) 5.04s forwards; }
+
+  .b1 .sub { opacity: 0; animation: riseIn .6s var(--ease-out) .60s forwards; }
+  .b2 .sub { opacity: 0; animation: riseIn .6s var(--ease-out) 2.92s forwards; }
+  .b3 .sub { opacity: 0; animation: riseIn .6s var(--ease-out) 5.22s forwards; }
+
+  /* ------------------------------------------------ orange panel wipes */
+  .panel {
+    position: absolute; inset: -1vh 0;
+    background: linear-gradient(100deg, var(--orange), #D94E1D);
+    transform: translateY(103%);
+    z-index: 5;
+  }
+  @keyframes wipe {
+    0%   { transform: translateY(103%); }
+    46%  { transform: translateY(0); }
+    100% { transform: translateY(-103%); }
+  }
+  .wA { animation: wipe .7s var(--ease-snap) 2.15s forwards; }
+  .wB { animation: wipe .7s var(--ease-snap) 4.45s forwards; }
+  .wC { animation: wipe .7s var(--ease-snap) 6.60s forwards; }
+
+  /* ------------------------------------------------ finale — BGH logo */
+  .finale {
+    position: absolute; inset: 0; z-index: 4;
+    background: radial-gradient(120vh 90vh at 50% 42%, #6B2559, var(--plum) 55%, var(--plum-deep));
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    opacity: 0;
+    animation: beatIn .01s linear 6.95s forwards;
+  }
+  .lockup { position: relative; text-align: center; }
+
+  /* BGH letters rise out of a mask, staggered */
+  .bgh {
+    position: relative; display: inline-block;
+    overflow: hidden; padding: 1vh 7vh 0 1.2vh; /* right padding for corner mark */
+    line-height: .92;
+  }
+  .bgh .ltr {
+    display: inline-block;
+    font-size: 24vh; font-weight: bold; letter-spacing: -0.6vh;
+    color: var(--paper);
+    transform: translateY(112%);
+  }
+  @keyframes ltrUp { to { transform: translateY(0); } }
+  .bgh .ltr:nth-child(1) { animation: ltrUp .75s var(--ease-out) 7.20s forwards; }
+  .bgh .ltr:nth-child(2) { animation: ltrUp .75s var(--ease-out) 7.34s forwards; }
+  .bgh .ltr:nth-child(3) { animation: ltrUp .75s var(--ease-out) 7.48s forwards; }
+
+  /* orange corner mark pops in at the top-right of the H */
+  .corner {
+    position: absolute; top: 0; right: 0;
+    width: 8.4vh; height: 8.4vh;
+    opacity: 0; transform: scale(.2) rotate(-24deg); transform-origin: 70% 30%;
+    animation: cornerPop .55s cubic-bezier(.3, 1.6, .5, 1) 8.05s forwards;
+  }
+  @keyframes cornerPop { to { opacity: 1; transform: scale(1) rotate(0deg); } }
+
+  /* BETTERGROW HOLDING tracks in */
+  .holding {
+    margin-top: 3.4vh;
+    font-size: 3.4vh; font-weight: bold;
+    color: var(--orange);
+    letter-spacing: 1.7vh; text-indent: 1.7vh; white-space: nowrap;
+    opacity: 0;
+    animation: trackIn .9s var(--ease-out) 8.45s forwards;
+  }
+  @keyframes trackIn {
+    from { opacity: 0; letter-spacing: 3.2vh; text-indent: 3.2vh; }
+    to   { opacity: 1; letter-spacing: 1.05vh; text-indent: 1.05vh; }
+  }
+
+  .quality-line {
+    margin-top: 3vh;
+    font-size: 2.5vh; color: rgba(251, 247, 243, .78); letter-spacing: .32vh;
+    opacity: 0;
+    animation: riseIn .7s var(--ease-out) 9.05s forwards;
+  }
+  .quality-line b { color: var(--paper); }
+</style>
+</head>
+<body>
+  <div class="stage">
+
+    <!-- Beat 1 — almonds -->
+    <section class="beat b1">
+      <div class="ph"><img src="../images/products/almond-usa.jpg" alt="" /></div>
+      <div class="scrim"></div>
+      <div class="copy">
+        <div class="kick">Premium Nuts</div>
+        <div class="head">Hand-picked<br/>at origin.</div>
+        <div class="sub">Almonds, cashews &amp; pistachios from 15 source countries.</div>
+      </div>
+    </section>
+
+    <!-- Beat 2 — dates -->
+    <section class="beat b2">
+      <div class="ph"><img src="../images/products/medjool-dates.jpg" alt="" /></div>
+      <div class="scrim"></div>
+      <div class="copy">
+        <div class="kick">Dried Fruits</div>
+        <div class="head">Graded to<br/>perfection.</div>
+        <div class="sub">Every lot inspected daily in our Dubai warehouse.</div>
+      </div>
+    </section>
+
+    <!-- Beat 3 — souk -->
+    <section class="beat b3">
+      <div class="ph"><img src="../images/cat-spices.jpg" alt="" /></div>
+      <div class="scrim"></div>
+      <div class="copy">
+        <div class="kick">Since 2013</div>
+        <div class="head">Trusted across<br/>the Emirates.</div>
+        <div class="sub">500+ retail partners &middot; next-day delivery, every day.</div>
+      </div>
+    </section>
+
+    <!-- Finale — BGH logo assembly -->
+    <section class="finale">
+      <div class="lockup">
+        <div class="bgh">
+          <span class="ltr">B</span><span class="ltr">G</span><span class="ltr">H</span>
+          <svg class="corner" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <path d="M14 26 L64 26 Q74 26 74 36 L74 86" fill="none" stroke="#EB5E28" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <div class="holding">BETTERGROW&nbsp;HOLDING</div>
+        <div class="quality-line"><b>Uncompromising quality.</b> Delivered daily.</div>
+      </div>
+    </section>
+
+    <!-- wipes on top -->
+    <div class="panel wA"></div>
+    <div class="panel wB"></div>
+    <div class="panel wC"></div>
+
+  </div>
+</body>
+</html>
