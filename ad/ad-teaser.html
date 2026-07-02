@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>BGH — 20% Off Teaser · 12s</title>
+<style>
+  /* ============================================================
+     BGH — playful 12s promo teaser
+     "The best nuts in the GCC are out here — 20% off for
+      everyone till July 31st."
+     Master timeline (seconds):
+       0.15 – 1.25  "PSST."
+       1.35 – 5.30  "THE BEST NUTS IN THE GCC / ARE OUT HERE."
+                    + bouncing product medallions + slam shake
+       5.00 – 5.70  Wipe (orange)
+       5.70 – 7.95  "20% OFF — FOR EVERYONE." + rays + confetti
+       7.80 – 8.50  Wipe (orange)
+       8.50 – 10.0  "ONLY TILL JULY 31st."
+       10.0 – 12.0  BGH logo + bettergrow.ae
+     ============================================================ */
+  :root {
+    --plum: #5B1F4B;
+    --plum-deep: #46163A;
+    --orange: #EB5E28;
+    --orange-soft: #F2814F;
+    --paper: #FBF7F3;
+    --green: #2E8B57;
+    --sans: 'DejaVu Sans', 'Liberation Sans', Arial, sans-serif;
+    --spring: cubic-bezier(.3, 1.6, .45, 1);
+    --snap: cubic-bezier(.7, 0, .25, 1);
+    --out: cubic-bezier(.22, 1, .36, 1);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: var(--plum); font-family: var(--sans); }
+  .stage { position: relative; width: 100vw; height: 100vh; }
+
+  @keyframes fadeIn  { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes fadeOut { from { opacity: 1; } to { opacity: 0; } }
+  @keyframes punch {
+    0%   { opacity: 0; transform: scale(2.3) rotate(var(--tilt, 0deg)); }
+    60%  { opacity: 1; transform: scale(.94) rotate(var(--tilt, 0deg)); }
+    100% { opacity: 1; transform: scale(1) rotate(var(--tilt, 0deg)); }
+  }
+  @keyframes springUp {
+    0%   { opacity: 0; transform: translateY(9vh) scale(.7); }
+    100% { opacity: 1; transform: translateY(0) scale(1); }
+  }
+  @keyframes wiggle { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+  @keyframes spin   { to { transform: rotate(360deg); } }
+
+  /* ---------------------------------------------- scene A: PSST. */
+  .psst {
+    position: absolute; inset: 0; display: grid; place-items: center;
+    opacity: 0;
+    animation: fadeIn .12s ease-out .15s forwards, fadeOut .2s ease-in 1.15s forwards;
+  }
+  .psst .t {
+    font-size: 17vh; font-weight: bold; color: var(--paper); letter-spacing: .5vh;
+    --tilt: -4deg;
+    animation: punch .45s var(--spring) .15s both;
+  }
+  .psst .t em { font-style: normal; color: var(--orange-soft); }
+
+  /* ------------------------------------- scene B: best nuts + slam */
+  .best {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 3.6vh; text-align: center;
+    opacity: 0;
+    animation: fadeIn .01s linear 1.35s forwards, fadeOut .01s linear 5.34s forwards;
+  }
+  .best .line1 {
+    font-size: 9.8vh; font-weight: bold; color: var(--paper);
+    line-height: 1.08; letter-spacing: -0.1vh; max-width: 86vw;
+  }
+  .best .line1 .w { display: inline-block; opacity: 0; animation: punch .4s var(--spring) both; }
+  .best .line1 .hot { color: var(--orange-soft); }
+  .best .w1 { animation-delay: 1.45s; }
+  .best .w2 { animation-delay: 1.62s; --tilt: -2.5deg; }
+  .best .w3 { animation-delay: 1.79s; --tilt: 2deg; }
+  .best .w4 { animation-delay: 1.96s; }
+  .best .w5 { animation-delay: 2.13s; --tilt: -2deg; }
+  .best .slam {
+    font-size: 6.4vh; font-weight: bold; color: var(--plum);
+    background: var(--paper); padding: 1.4vh 3.4vh; border-radius: 1.6vh;
+    --tilt: -2deg;
+    opacity: 0; animation: punch .38s var(--spring) 3.55s both;
+    box-shadow: 0 2vh 5vh rgba(0,0,0,.3);
+  }
+  /* stage shake on the slam */
+  @keyframes shake {
+    0%, 100% { transform: translate(0, 0); }
+    20% { transform: translate(-1vh, .6vh); }
+    40% { transform: translate(.9vh, -.5vh); }
+    60% { transform: translate(-.6vh, .4vh); }
+    80% { transform: translate(.4vh, -.3vh); }
+  }
+  .shaker { position: absolute; inset: 0; animation: shake .45s linear 3.62s 1; }
+
+  /* bouncing product medallions */
+  .med {
+    position: absolute; border-radius: 50%; overflow: hidden;
+    outline: 1vh solid var(--paper); outline-offset: -0.2vh;
+    box-shadow: 0 2.4vh 6vh rgba(0, 0, 0, .35);
+    opacity: 0;
+  }
+  .med img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  @keyframes medPop {
+    0%   { opacity: 0; transform: scale(0) rotate(-30deg); }
+    70%  { opacity: 1; transform: scale(1.12) rotate(6deg); }
+    100% { opacity: 1; transform: scale(1) rotate(0deg); }
+  }
+  .med .wig { width: 100%; height: 100%; animation: wiggle 1.5s ease-in-out infinite alternate; }
+  .med.m1 { width: 31vh; height: 31vh; top: 6vh;  left: 6vw;  animation: medPop .5s var(--spring) 2.35s both, fadeOut .01s linear 5.34s forwards; }
+  .med.m2 { width: 26vh; height: 26vh; top: 9vh; right: 7vw; animation: medPop .5s var(--spring) 2.55s both, fadeOut .01s linear 5.34s forwards; }
+  .med.m3 { width: 24vh; height: 24vh; bottom: 7vh; left: 11vw; animation: medPop .5s var(--spring) 2.75s both, fadeOut .01s linear 5.34s forwards; }
+  .med.m4 { width: 28vh; height: 28vh; bottom: 5vh; right: 10vw; animation: medPop .5s var(--spring) 2.95s both, fadeOut .01s linear 5.34s forwards; }
+
+  /* --------------------------------------------- scene C: 20% OFF */
+  .deal {
+    position: absolute; inset: 0; background: var(--paper);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 2vh; overflow: hidden;
+    opacity: 0;
+    animation: fadeIn .01s linear 5.32s forwards, fadeOut .01s linear 8.14s forwards;
+  }
+  .rays {
+    position: absolute; left: 50%; top: 50%; width: 190vh; height: 190vh;
+    margin: -95vh 0 0 -95vh; border-radius: 50%;
+    background: repeating-conic-gradient(rgba(235, 94, 40, .10) 0deg 11deg, transparent 11deg 26deg);
+    animation: spin 26s linear infinite;
+  }
+  .deal .big {
+    position: relative;
+    font-size: 27vh; font-weight: bold; letter-spacing: -1vh; line-height: 1;
+    color: var(--plum);
+    --tilt: -3deg;
+    opacity: 0; animation: punch .5s var(--spring) 5.62s both;
+    text-shadow: 1.4vh 1.4vh 0 rgba(235, 94, 40, .25);
+  }
+  .deal .big em { font-style: normal; color: var(--orange); }
+  .deal .everyone {
+    position: relative;
+    font-size: 4.6vh; font-weight: bold; color: var(--plum); letter-spacing: .5vh;
+    opacity: 0; animation: springUp .5s var(--spring) 6.55s both;
+  }
+  .deal .everyone em { font-style: normal; color: var(--orange); }
+  .confetti { position: absolute; inset: 0; pointer-events: none; }
+  .confetti i {
+    position: absolute; top: -6vh; width: 2vh; height: 2.8vh; border-radius: .4vh;
+    opacity: 0;
+    animation: fall 2.4s linear both;
+  }
+  @keyframes fall {
+    0%   { opacity: 1; transform: translateY(0) rotate(0deg); }
+    100% { opacity: 1; transform: translateY(120vh) rotate(560deg); }
+  }
+  .confetti i:nth-child(1)  { left: 6vw;  background: var(--orange);  animation-delay: 5.75s; }
+  .confetti i:nth-child(2)  { left: 14vw; background: var(--plum);   animation-delay: 6.0s; }
+  .confetti i:nth-child(3)  { left: 22vw; background: var(--green);  animation-delay: 5.85s; }
+  .confetti i:nth-child(4)  { left: 30vw; background: var(--orange-soft); animation-delay: 6.2s; }
+  .confetti i:nth-child(5)  { left: 38vw; background: var(--plum);   animation-delay: 5.7s; }
+  .confetti i:nth-child(6)  { left: 46vw; background: var(--orange); animation-delay: 6.35s; }
+  .confetti i:nth-child(7)  { left: 54vw; background: var(--green);  animation-delay: 5.9s; }
+  .confetti i:nth-child(8)  { left: 62vw; background: var(--plum);   animation-delay: 6.15s; }
+  .confetti i:nth-child(9)  { left: 70vw; background: var(--orange); animation-delay: 5.8s; }
+  .confetti i:nth-child(10) { left: 78vw; background: var(--orange-soft); animation-delay: 6.3s; }
+  .confetti i:nth-child(11) { left: 86vw; background: var(--green);  animation-delay: 5.95s; }
+  .confetti i:nth-child(12) { left: 93vw; background: var(--plum);   animation-delay: 6.1s; }
+
+  /* --------------------------------------------- scene D: deadline */
+  .deadline {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 2.6vh;
+    opacity: 0;
+    animation: fadeIn .01s linear 8.14s forwards, fadeOut .25s ease-in 9.85s forwards;
+  }
+  .deadline .only {
+    font-size: 4.2vh; font-weight: bold; color: var(--orange-soft); letter-spacing: 1vh; text-indent: 1vh;
+    opacity: 0; animation: springUp .45s var(--spring) 8.55s both;
+  }
+  .deadline .date {
+    font-size: 13vh; font-weight: bold; color: var(--paper); letter-spacing: -0.2vh;
+    --tilt: -2deg;
+    opacity: 0; animation: punch .45s var(--spring) 8.75s both;
+  }
+  .deadline .under {
+    width: 0; height: 1.2vh; border-radius: 1vh; background: var(--orange);
+    animation: rule .5s var(--out) 9.15s both;
+  }
+  @keyframes rule { to { width: 34vh; } }
+  .deadline .late {
+    font-size: 2.9vh; color: rgba(251, 247, 243, .75); letter-spacing: .3vh;
+    opacity: 0; animation: fadeIn .4s ease-out 9.4s both;
+  }
+
+  /* --------------------------------------------- finale: BGH logo */
+  .finale {
+    position: absolute; inset: 0;
+    background: radial-gradient(120vh 90vh at 50% 42%, #6B2559, var(--plum) 55%, var(--plum-deep));
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    opacity: 0;
+    animation: fadeIn .25s ease-out 9.95s forwards;
+  }
+  .bgh { position: relative; display: inline-block; overflow: hidden; padding: 1vh 6vh 0 1vh; line-height: .92; }
+  .bgh .ltr {
+    display: inline-block; font-size: 19vh; font-weight: bold; letter-spacing: -0.5vh;
+    color: var(--paper); transform: translateY(112%);
+  }
+  @keyframes ltrUp { to { transform: translateY(0); } }
+  .bgh .ltr:nth-child(1) { animation: ltrUp .45s var(--out) 10.05s forwards; }
+  .bgh .ltr:nth-child(2) { animation: ltrUp .45s var(--out) 10.15s forwards; }
+  .bgh .ltr:nth-child(3) { animation: ltrUp .45s var(--out) 10.25s forwards; }
+  .corner {
+    position: absolute; top: 0; right: 0; width: 6.8vh; height: 6.8vh;
+    opacity: 0; transform: scale(.2) rotate(-24deg); transform-origin: 70% 30%;
+    animation: cornerPop .45s var(--spring) 10.5s forwards;
+  }
+  @keyframes cornerPop { to { opacity: 1; transform: scale(1) rotate(0deg); } }
+  .holding {
+    margin-top: 2.8vh; font-size: 2.8vh; font-weight: bold; color: var(--orange);
+    letter-spacing: 1vh; text-indent: 1vh; white-space: nowrap;
+    opacity: 0; animation: springUp .5s var(--out) 10.7s both;
+  }
+  .site {
+    margin-top: 2.4vh; font-size: 2.6vh; color: rgba(251, 247, 243, .8); letter-spacing: .3vh;
+    opacity: 0; animation: fadeIn .4s ease-out 10.95s both;
+  }
+  .site b { color: var(--orange-soft); }
+
+  /* ------------------------------------------------ orange wipes */
+  .panel {
+    position: absolute; inset: -1vh 0; z-index: 5;
+    background: linear-gradient(100deg, var(--orange), #D94E1D);
+    transform: translateY(103%);
+  }
+  @keyframes wipe {
+    0% { transform: translateY(103%); } 46% { transform: translateY(0); } 100% { transform: translateY(-103%); }
+  }
+  .wD { animation: wipe .7s var(--snap) 5.00s forwards; }
+  .wE { animation: wipe .7s var(--snap) 7.80s forwards; }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <div class="shaker">
+
+      <!-- A: PSST. -->
+      <section class="psst"><div class="t">PSST<em>.</em></div></section>
+
+      <!-- B: best nuts -->
+      <section class="best">
+        <div class="line1">
+          <span class="w w1">THE</span>
+          <span class="w w2 hot">BEST</span>
+          <span class="w w3 hot">NUTS</span>
+          <span class="w w4">IN THE</span>
+          <span class="w w5">GCC</span>
+        </div>
+        <div class="slam">ARE OUT HERE.</div>
+      </section>
+      <div class="med m1"><div class="wig"><img src="../images/products/pistachio-roasted.jpg" alt=""/></div></div>
+      <div class="med m2"><div class="wig" style="animation-delay:-.5s"><img src="../images/products/cashew-w320.jpg" alt=""/></div></div>
+      <div class="med m3"><div class="wig" style="animation-delay:-.9s"><img src="../images/products/walnut-kernels.jpg" alt=""/></div></div>
+      <div class="med m4"><div class="wig" style="animation-delay:-1.2s"><img src="../images/products/mixed-nuts.jpg" alt=""/></div></div>
+
+      <!-- C: 20% OFF -->
+      <section class="deal">
+        <div class="rays"></div>
+        <div class="big">20% <em>OFF</em></div>
+        <div class="everyone">FOR EVERYONE. <em>YES — EVERYONE.</em></div>
+        <div class="confetti"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </section>
+
+      <!-- D: deadline -->
+      <section class="deadline">
+        <div class="only">ONLY TILL</div>
+        <div class="date">JULY 31<sup style="font-size:.45em">st</sup></div>
+        <div class="under"></div>
+        <div class="late">Don't be late. The pistachios won't wait.</div>
+      </section>
+
+      <!-- Finale: logo -->
+      <section class="finale">
+        <div class="bgh">
+          <span class="ltr">B</span><span class="ltr">G</span><span class="ltr">H</span>
+          <svg class="corner" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <path d="M14 26 L64 26 Q74 26 74 36 L74 86" fill="none" stroke="#EB5E28" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <div class="holding">BETTERGROW&nbsp;HOLDING</div>
+        <div class="site">Shop the sale at <b>bettergrow.ae</b></div>
+      </section>
+
+      <!-- wipes -->
+      <div class="panel wD"></div>
+      <div class="panel wE"></div>
+
+    </div>
+  </div>
+</body>
+</html>
