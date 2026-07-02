@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>BetterGrow — 10s Brand Ad</title>
+<style>
+  /* ============================================================
+     BetterGrow — 10 second minimal brand ad
+     Master timeline (seconds):
+       0.15 – 2.6   Scene 1  "Nuts."
+       2.75 – 5.1   Scene 2  "Dried Fruits."
+       5.25 – 7.4   Scene 3  "Spices."
+       6.95         Green circle wipe
+       7.7 – 10.0   Logo finale + tagline
+     ============================================================ */
+  :root {
+    --cream: #FAF6ED;
+    --green-950: #08281A;
+    --green-900: #0E3B25;
+    --green-500: #2E8B57;
+    --green-300: #8FBF5A;
+    --gold: #E0A73C;
+    --gold-light: #F2C94C;
+    --serif: 'Bitstream Charter', 'Fraunces', Georgia, 'Liberation Serif', serif;
+    --sans: 'Outfit', 'Liberation Sans', 'DejaVu Sans', sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: var(--cream); }
+
+  .stage { position: relative; width: 100vw; height: 100vh; }
+
+  /* ------------------------------------------------ product scenes */
+  .scene {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 5.2vh;
+    opacity: 0;
+  }
+  .scene .medallion {
+    width: 38vh; height: 38vh; border-radius: 50%;
+    overflow: hidden;
+    box-shadow: 0 3.2vh 7vh rgba(14, 59, 37, .22);
+    outline: 0.9vh solid var(--cream);
+    outline-offset: -0.2vh;
+    transform: scale(.86);
+  }
+  .scene .medallion img { width: 100%; height: 100%; object-fit: cover; }
+  .scene .word {
+    font-family: var(--serif); font-weight: bold;
+    font-size: 9.4vh; letter-spacing: -0.1vh; line-height: 1;
+    color: var(--green-950);
+  }
+  .scene .word .dot { color: var(--gold); }
+  .scene .rule {
+    width: 0; height: 0.45vh; background: var(--gold); border-radius: 1vh;
+  }
+
+  /* scene enter/exit */
+  @keyframes sceneIn  { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes sceneOut { from { opacity: 1; } to { opacity: 0; } }
+  @keyframes medIn    { from { transform: scale(.86); } to { transform: scale(1); } }
+  @keyframes kenburns { from { transform: scale(1); } to { transform: scale(1.09); } }
+  @keyframes wordIn   { from { opacity: 0; transform: translateY(3.4vh); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes ruleIn   { from { width: 0; } to { width: 9vh; } }
+
+  .s1 { animation: sceneIn .55s ease-out 0.15s forwards, sceneOut .5s ease-in 2.6s forwards; }
+  .s2 { animation: sceneIn .55s ease-out 2.75s forwards, sceneOut .5s ease-in 5.1s forwards; }
+  .s3 { animation: sceneIn .55s ease-out 5.25s forwards; }
+
+  .s1 .medallion { animation: medIn .9s cubic-bezier(.34,1.4,.64,1) 0.15s forwards; }
+  .s2 .medallion { animation: medIn .9s cubic-bezier(.34,1.4,.64,1) 2.75s forwards; }
+  .s3 .medallion { animation: medIn .9s cubic-bezier(.34,1.4,.64,1) 5.25s forwards; }
+
+  .s1 .medallion img { animation: kenburns 2.9s linear 0.15s forwards; }
+  .s2 .medallion img { animation: kenburns 2.9s linear 2.75s forwards; }
+  .s3 .medallion img { animation: kenburns 2.9s linear 5.25s forwards; }
+
+  .s1 .word { opacity: 0; animation: wordIn .7s cubic-bezier(.22,1,.36,1) 0.4s forwards; }
+  .s2 .word { opacity: 0; animation: wordIn .7s cubic-bezier(.22,1,.36,1) 3.0s forwards; }
+  .s3 .word { opacity: 0; animation: wordIn .7s cubic-bezier(.22,1,.36,1) 5.5s forwards; }
+
+  .s1 .rule { animation: ruleIn .6s ease-out 0.55s forwards; }
+  .s2 .rule { animation: ruleIn .6s ease-out 3.15s forwards; }
+  .s3 .rule { animation: ruleIn .6s ease-out 5.65s forwards; }
+
+  /* ------------------------------------------------ circle wipe */
+  .wipe {
+    position: absolute; left: 50%; top: 50%;
+    width: 20vh; height: 20vh; margin: -10vh 0 0 -10vh;
+    border-radius: 50%;
+    background: radial-gradient(circle at 38% 32%, #14522F, var(--green-900) 70%);
+    transform: scale(0);
+    animation: wipe 1s cubic-bezier(.7, 0, .3, 1) 6.95s forwards;
+  }
+  @keyframes wipe { to { transform: scale(16); } }
+
+  /* ------------------------------------------------ logo finale */
+  .finale {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 2.4vh;
+    opacity: 0;
+    animation: sceneIn .5s ease-out 7.65s forwards;
+  }
+  .mark { width: 21vh; height: 21vh; position: relative; }
+  .mark svg { width: 100%; height: 100%; }
+
+  /* gold ring draws itself */
+  .mark .ring {
+    fill: none; stroke: var(--gold); stroke-width: 1.6;
+    stroke-dasharray: 189; stroke-dashoffset: 189;
+    animation: ring 1.3s cubic-bezier(.4, 0, .3, 1) 7.75s forwards;
+  }
+  @keyframes ring { to { stroke-dashoffset: 0; } }
+
+  /* sprout stem grows, leaves pop */
+  .mark .stem {
+    stroke-dasharray: 30; stroke-dashoffset: 30;
+    animation: ring 0.7s ease-out 8.0s forwards;
+  }
+  .mark .leaf { opacity: 0; transform-origin: 32px 31px; transform: scale(.3); }
+  .mark .leaf.l { animation: leaf .55s cubic-bezier(.34,1.5,.64,1) 8.45s forwards; }
+  .mark .leaf.r { animation: leaf .55s cubic-bezier(.34,1.5,.64,1) 8.6s forwards; }
+  @keyframes leaf { to { opacity: 1; transform: scale(1); } }
+
+  .wordmark {
+    font-family: var(--serif); font-weight: bold;
+    font-size: 7.6vh; letter-spacing: -0.05vh; color: var(--cream);
+    opacity: 0; animation: wordIn .8s cubic-bezier(.22,1,.36,1) 8.35s forwards;
+  }
+  .wordmark em { font-style: normal; color: var(--gold-light); }
+  .sub {
+    font-family: var(--sans); font-size: 1.9vh; letter-spacing: 1.1vh; text-indent: 1.1vh;
+    text-transform: uppercase; color: rgba(250, 246, 237, .55);
+    opacity: 0; animation: wordIn .7s ease-out 8.7s forwards;
+  }
+  .tagline {
+    font-family: var(--serif); font-style: italic;
+    font-size: 3.1vh; color: var(--gold-light);
+    margin-top: 1.2vh;
+    opacity: 0; animation: wordIn .8s cubic-bezier(.22,1,.36,1) 9.0s forwards;
+  }
+</style>
+</head>
+<body>
+  <div class="stage">
+
+    <section class="scene s1">
+      <div class="medallion"><img src="../images/products/almond-usa.jpg" alt="" /></div>
+      <div class="word">Nuts<span class="dot">.</span></div>
+      <div class="rule"></div>
+    </section>
+
+    <section class="scene s2">
+      <div class="medallion"><img src="../images/products/medjool-dates.jpg" alt="" /></div>
+      <div class="word">Dried Fruits<span class="dot">.</span></div>
+      <div class="rule"></div>
+    </section>
+
+    <section class="scene s3">
+      <div class="medallion"><img src="../images/cat-spices.jpg" alt="" /></div>
+      <div class="word">Spices<span class="dot">.</span></div>
+      <div class="rule"></div>
+    </section>
+
+    <div class="wipe"></div>
+
+    <section class="finale">
+      <div class="mark">
+        <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+          <circle class="ring" cx="32" cy="32" r="30" />
+          <path class="stem" d="M32 48 C32 36 32 29 32 21" stroke="#E0A73C" stroke-width="3" stroke-linecap="round" fill="none" />
+          <path class="leaf l" d="M32 31 C23 31 17 24 17 14 C27 14 32 20 32 31 Z" fill="#2E8B57" />
+          <path class="leaf r" d="M32 31 C41 31 47 24 47 14 C37 14 32 20 32 31 Z" fill="#8FBF5A" />
+        </svg>
+      </div>
+      <div class="wordmark">Better<em>Grow</em></div>
+      <div class="sub">General Trading &middot; Dubai</div>
+      <div class="tagline">Grown better. Delivered fresher.</div>
+    </section>
+
+  </div>
+</body>
+</html>
