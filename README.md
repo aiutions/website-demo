@@ -36,7 +36,7 @@ python3 -m http.server 8000
 ```
 index.html        Landing page
 shop.html         E-commerce store
-css/style.css     Full theme (deep garden green + harvest gold on warm cream)
+css/style.css     Full theme (BGH brand: deep plum + orange on warm cream)
 js/products.js    Product catalogue + SVG art library
 js/main.js        Shared: nav, animations, cart drawer, checkout
 js/shop.js        Shop: filter / search / sort / grid rendering
