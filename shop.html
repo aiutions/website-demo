@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop Fruits &amp; Nuts — BetterGrow | Dubai</title>
+  <meta name="description" content="Buy premium nuts and dried fruits from BetterGrow — almonds, cashews, pistachios, Medjool dates and more, with next-day delivery across the UAE." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230E3B25'/%3E%3Cpath d='M32 46 C32 34 32 28 32 22' stroke='%23E0A73C' stroke-width='3' stroke-linecap='round'/%3E%3Cpath d='M32 30 C24 30 18 24 18 15 C27 15 32 21 32 30 Z' fill='%232E8B57'/%3E%3Cpath d='M32 30 C40 30 46 24 46 15 C37 15 32 21 32 30 Z' fill='%238FBF5A'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="nav on-dark" id="nav">
+    <div class="container nav-inner">
+      <a class="brand" href="index.html" aria-label="BetterGrow home">
+        <svg class="brand-mark" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <circle cx="32" cy="32" r="30" fill="#0E3B25"/>
+          <circle cx="32" cy="32" r="30" fill="none" stroke="#E0A73C" stroke-width="2" stroke-dasharray="4 5" opacity=".7"/>
+          <path d="M32 48 C32 36 32 29 32 21" stroke="#E0A73C" stroke-width="3" stroke-linecap="round" fill="none"/>
+          <path d="M32 31 C23 31 17 24 17 14 C27 14 32 20 32 31 Z" fill="#2E8B57"/>
+          <path d="M32 31 C41 31 47 24 47 14 C37 14 32 20 32 31 Z" fill="#8FBF5A"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">Better<em>Grow</em></span><br/>
+          <span class="brand-sub">General Trading</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="index.html#story">Our Story</a>
+        <a href="index.html#categories">Categories</a>
+        <a href="shop.html" class="active">Shop</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="cart-btn" id="cartBtn" aria-label="Open cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M6 7h12l1.2 12.2a1.6 1.6 0 0 1-1.6 1.8H6.4a1.6 1.6 0 0 1-1.6-1.8L6 7Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 9V6a3 3 0 0 1 6 0v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <button class="hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Shop hero -->
+    <section class="shop-hero">
+      <div class="container">
+        <div class="crumbs rise d1"><a href="index.html">Home</a> · Shop</div>
+        <h1 class="rise d2">The BetterGrow Store</h1>
+        <p class="rise d3">Premium fruits &amp; nuts at honest trade prices — picked, packed and delivered next-day across the UAE.</p>
+      </div>
+    </section>
+
+    <!-- Toolbar: filters / search / sort -->
+    <div class="shop-toolbar" id="shopToolbar">
+      <div class="container toolbar-inner">
+        <div class="chips" id="chips" role="tablist" aria-label="Filter by category">
+          <button class="chip active" data-cat="all">All Products</button>
+          <button class="chip" data-cat="nuts">Nuts</button>
+          <button class="chip" data-cat="fruits">Dried Fruits</button>
+        </div>
+        <div class="toolbar-spacer"></div>
+        <div class="search-wrap">
+          <svg viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2"/><path d="m20 20-3.4-3.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <input type="search" id="searchInput" placeholder="Search almonds, dates…" aria-label="Search products" />
+        </div>
+        <select class="sort-select" id="sortSelect" aria-label="Sort products">
+          <option value="featured">Sort: Featured</option>
+          <option value="price-asc">Price: Low → High</option>
+          <option value="price-desc">Price: High → Low</option>
+          <option value="name">Name: A → Z</option>
+          <option value="rating">Top Rated</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Product grid -->
+    <section class="shop-section">
+      <div class="container">
+        <p class="results-note" id="resultsNote"></p>
+        <div class="shop-grid" id="shopGrid"><!-- injected --></div>
+        <div class="empty-state" id="emptyState" hidden>
+          <div class="big">🌱</div>
+          <h3>Nothing sprouted here</h3>
+          <p>Try a different search or category — our harvest is wide.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="index.html">
+            <svg class="brand-mark" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="32" cy="32" r="30" fill="#14522F"/>
+              <path d="M32 48 C32 36 32 29 32 21" stroke="#E0A73C" stroke-width="3" stroke-linecap="round" fill="none"/>
+              <path d="M32 31 C23 31 17 24 17 14 C27 14 32 20 32 31 Z" fill="#2E8B57"/>
+              <path d="M32 31 C41 31 47 24 47 14 C37 14 32 20 32 31 Z" fill="#8FBF5A"/>
+            </svg>
+            <span class="brand-text">
+              <span class="brand-name">Better<em>Grow</em></span><br/>
+              <span class="brand-sub">General Trading</span>
+            </span>
+          </a>
+          <p class="about-blurb">A decade-long legacy in nuts, dried fruits and spices — the trusted partner of distributors, traders and retailers across the UAE.</p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="shop.html">Shop</a></li>
+            <li><a href="index.html#story">Our Story</a></li>
+            <li><a href="index.html#categories">Categories</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Shop</h4>
+          <ul>
+            <li><a href="shop.html?cat=nuts">Premium Nuts</a></li>
+            <li><a href="shop.html?cat=fruits">Dried Fruits</a></li>
+            <li><a href="shop.html">All Products</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Visit Us</h4>
+          <ul>
+            <li>Al Ras, Deira, Dubai, UAE</li>
+            <li>Dubai Investment Park 2, Jebel Ali</li>
+            <li><a href="mailto:hello@bettergrow.ae">hello@bettergrow.ae</a></li>
+            <li>Sat–Thu · 8am–8pm</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 BetterGrow General Trading LLC. All rights reserved.</span>
+        <span>Grown better. Delivered fresher.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart drawer (shared) -->
+  <div class="drawer-overlay" id="drawerOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart">
+    <div class="cart-head">
+      <h3>Your Basket</h3>
+      <button class="cart-close" id="cartClose" aria-label="Close cart">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-foot" id="cartFoot">
+      <div class="cart-total-row"><span>Subtotal</span><span id="cartSubtotal">AED 0</span></div>
+      <div class="cart-total-row"><span>Delivery</span><span id="cartDelivery">Free</span></div>
+      <div class="cart-total-row grand"><span>Total</span><strong id="cartTotal">AED 0</strong></div>
+      <button class="btn btn-gold btn-lg checkout-btn" id="checkoutBtn">
+        Place Order
+        <svg class="arrow" width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Order confirmation modal -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <div class="check-ring">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="none"><path d="M5 13l4.5 4.5L19 7" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <h3>Shukran! Order received</h3>
+      <p>Your basket is on its way to our Deira warehouse. Our team will confirm delivery for tomorrow morning. <em>(This is a demo checkout.)</em></p>
+      <button class="btn btn-green" id="modalClose">Continue shopping</button>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="js/products.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/shop.js"></script>
+</body>
+</html>
