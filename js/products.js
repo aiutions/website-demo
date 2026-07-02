@@ -214,7 +214,7 @@ const PRODUCTS = [
   { id: 'medjool-dates', name: 'Medjool Dates', category: 'fruits', price: 45, unit: 'per kg', origin: 'Jordan', badge: 'Bestseller', rating: 4.9, desc: 'The king of dates — soft, caramel-rich jumbo Medjool, hand-packed.', art: 'dates', tint: ['#F1E2CE', '#E3CBA6'] },
   { id: 'khudri-dates', name: 'Khudri Dates', category: 'fruits', price: 22, unit: 'per kg', origin: 'Saudi Arabia', badge: 'Value', rating: 4.6, desc: 'Everyday Saudi classic — chewy, moderately sweet, great with coffee.', art: 'dates', tint: ['#F3E7D2', '#E6D2AC'] },
   { id: 'dried-apricots', name: 'Dried Apricots', category: 'fruits', price: 32, unit: 'per kg', origin: 'Turkey', badge: null, rating: 4.7, desc: 'Sun-dried Malatya apricots — plump, tangy-sweet and sulphur-light.', art: 'apricot', tint: ['#FCEEDA', '#F5DDB4'] },
-  { id: 'golden-raisins', name: 'Golden Raisins', category: 'fruits', price: 18, unit: 'per kg', origin: 'Iran', badge: 'Value', rating: 4.5, desc: 'Sweet seedless golden raisins — bright, juicy and ready for the pantry.', art: 'raisin', tint: ['#FAF0D6', '#F0E0AE'] },
+  { id: 'golden-raisins', name: 'Sun-Dried Raisins', category: 'fruits', price: 18, unit: 'per kg', origin: 'Iran', badge: 'Value', rating: 4.5, desc: 'Sweet seedless sun-dried raisins — plump, juicy and ready for the pantry.', art: 'raisin', tint: ['#FAF0D6', '#F0E0AE'] },
   { id: 'dried-figs', name: 'Dried Figs', category: 'fruits', price: 40, unit: 'per kg', origin: 'Turkey', badge: 'Premium', rating: 4.8, desc: 'Aegean jumbo figs — honeyed flesh packed with crunchy seeds.', art: 'fig', tint: ['#F3E4E4', '#E7CBCE'] },
   { id: 'prunes', name: 'Pitted Prunes', category: 'fruits', price: 28, unit: 'per kg', origin: 'Chile', badge: null, rating: 4.6, desc: 'Soft, glossy pitted prunes — deep plum sweetness, fibre-rich.', art: 'prune', tint: ['#EEE3EF', '#DEC9E0'] },
   { id: 'dried-cranberries', name: 'Dried Cranberries', category: 'fruits', price: 30, unit: 'per kg', origin: 'USA', badge: null, rating: 4.7, desc: 'Ruby-red sweetened cranberries — a tart pop for salads and baking.', art: 'cranberry', tint: ['#F9E4E0', '#F0CBC5'] },
@@ -224,5 +224,9 @@ const PRODUCTS = [
 ];
 
 function productArt(p) { return ART[p.art] ? ART[p.art]() : ''; }
+
+/* Real product photography (licensed via Adobe Stock); the SVG art above
+   stays underneath as an automatic fallback if a photo fails to load. */
+function productImg(p) { return `images/products/${p.id}.jpg`; }
 
 const AED = (n) => `AED ${n.toFixed(n % 1 ? 2 : 0)}`;

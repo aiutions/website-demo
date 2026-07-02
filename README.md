@@ -16,7 +16,8 @@ with a decade-long legacy in premium nuts, dried fruits and spices.
 ## Features
 
 - Fully static — no build step, no dependencies. Open `index.html` or serve the folder.
-- All product imagery is hand-drawn inline SVG (no external images required).
+- Real product photography (licensed via Adobe Stock, stored in `images/`), with
+  hand-drawn inline SVG art as an automatic fallback if a photo fails to load.
 - Cart persists across pages via `localStorage`; free delivery over AED 100.
 - Deep links: `shop.html?cat=nuts` / `shop.html?cat=fruits`.
 - Scroll-reveal animations, hero parallax, hover micro-interactions, and
@@ -39,4 +40,5 @@ css/style.css     Full theme (deep garden green + harvest gold on warm cream)
 js/products.js    Product catalogue + SVG art library
 js/main.js        Shared: nav, animations, cart drawer, checkout
 js/shop.js        Shop: filter / search / sort / grid rendering
+images/           Licensed Adobe Stock photography (products + category banners)
 ```

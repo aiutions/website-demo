@@ -167,7 +167,7 @@ function renderCart() {
     if (!p) return '';
     return `
       <div class="cart-item">
-        <div class="thumb" style="background:linear-gradient(145deg,${p.tint[0]},${p.tint[1]})">${productArt(p)}</div>
+        <div class="thumb" style="background:linear-gradient(145deg,${p.tint[0]},${p.tint[1]})">${productArt(p)}<img src="${productImg(p)}" alt="" loading="lazy" onerror="this.remove()" /></div>
         <div>
           <h4>${p.name}</h4>
           <div class="ci-price">${AED(p.price)} ${p.unit} · ${AED(p.price * qty)}</div>
@@ -229,6 +229,7 @@ function productCardHTML(p, i = 0) {
       <div class="product-visual" style="background:linear-gradient(145deg,${p.tint[0]},${p.tint[1]})">
         ${p.badge ? `<span class="badge ${p.badge}">${p.badge}</span>` : ''}
         ${productArt(p)}
+        <img class="photo" src="${productImg(p)}" alt="${p.name}" loading="lazy" onerror="this.remove()" />
       </div>
       <div class="product-body">
         <div class="product-meta">
