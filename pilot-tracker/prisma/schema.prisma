@@ -1,0 +1,63 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Door {
+  id             Int      @id @default(autoincrement())
+  tier           String // Hypermarket | Supermarket | HoReCa
+  account        String
+  area           String
+  rep            String
+  status         String   @default("Not Pitched") // Not Pitched | Pitched | Accepted | Delivered | Declined
+  datePitched    DateTime?
+  dateDelivered  DateTime?
+  bundleValueAED Float
+  notes          String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  sellThrough SellThroughEntry[]
+  outcome     Outcome?
+}
+
+model SellThroughEntry {
+  id                Int      @id @default(autoincrement())
+  doorId            Int
+  weekNumber        Int // 1-8
+  cumulativePercent Float
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+
+  door Door @relation(fields: [doorId], references: [id], onDelete: Cascade)
+
+  @@unique([doorId, weekNumber])
+}
+
+model Outcome {
+  id                      Int       @id @default(autoincrement())
+  doorId                  Int       @unique
+  returnsAED              Float     @default(0)
+  specClaims              String?
+  converted               String? // Yes | No | null
+  standingOrderAEDPerWeek Float?
+  dateConverted           DateTime?
+  notes                   String?
+  createdAt               DateTime  @default(now())
+  updatedAt               DateTime  @updatedAt
+
+  door Door @relation(fields: [doorId], references: [id], onDelete: Cascade)
+}
+
+model Activity {
+  id        Int      @id @default(autoincrement())
+  doorId    Int?
+  account   String?
+  action    String
+  detail    String?
+  createdAt DateTime @default(now())
+}
