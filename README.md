@@ -22,6 +22,10 @@ with a decade-long legacy in premium nuts, dried fruits and spices.
 - Deep links: `shop.html?cat=nuts` / `shop.html?cat=fruits`.
 - Scroll-reveal animations, hero parallax, hover micro-interactions, and
   `prefers-reduced-motion` support.
+- **BetterGrow Assistant** — a client-side chat widget (no backend/API keys)
+  that answers questions about products, prices, delivery, hours and the promo,
+  recommends items, and adds them straight to the cart. Conversation persists
+  across pages via `sessionStorage`.
 - Responsive from mobile to desktop.
 
 ## Run locally
@@ -40,5 +44,6 @@ css/style.css     Full theme (BGH brand: deep plum + orange on warm cream)
 js/products.js    Product catalogue + SVG art library
 js/main.js        Shared: nav, animations, cart drawer, checkout
 js/shop.js        Shop: filter / search / sort / grid rendering
+js/chatbot.js     Client-side BetterGrow Assistant (chat widget)
 images/           Licensed Adobe Stock photography (products + category banners)
 ```
