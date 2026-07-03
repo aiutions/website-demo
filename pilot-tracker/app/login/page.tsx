@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { login } from "@/app/actions";
+import { Logo } from "@/components/Logo";
 
 export default function LoginPage() {
   const [state, action, pending] = useActionState(login, undefined);
@@ -9,12 +10,11 @@ export default function LoginPage() {
   return (
     <main className="flex min-h-dvh flex-col items-center justify-center bg-plum px-6">
       <div className="w-full max-w-sm">
-        <div className="mb-8 text-center">
-          <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-accent text-3xl font-black text-white shadow-lg">
-            BG
-          </div>
-          <h1 className="text-2xl font-bold text-white">Better Grow</h1>
-          <p className="mt-1 text-sm text-white/70">60-Day Pilot Tracker</p>
+        <div className="mb-8 flex flex-col items-center text-center">
+          <span className="text-6xl">
+            <Logo wordmarkClass="text-white" />
+          </span>
+          <p className="mt-4 text-sm text-white/70">60-Day Pilot Tracker</p>
         </div>
 
         <form action={action} className="rounded-2xl bg-white p-6 shadow-xl">

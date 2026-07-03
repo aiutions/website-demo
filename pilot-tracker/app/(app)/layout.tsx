@@ -2,6 +2,7 @@ import Link from "next/link";
 import { cookies } from "next/headers";
 import { REP_COOKIE, REPS } from "@/lib/constants";
 import { RepSelector } from "@/components/RepSelector";
+import { Logo } from "@/components/Logo";
 import { logout } from "@/app/actions";
 
 export default async function AppLayout({
@@ -17,12 +18,14 @@ export default async function AppLayout({
     <div className="mx-auto flex min-h-dvh w-full max-w-3xl flex-col">
       <header className="sticky top-0 z-20 bg-plum px-4 pb-3 pt-4 shadow-md">
         <div className="flex items-center justify-between gap-3">
-          <Link href="/dashboard" className="flex items-center gap-2">
-            <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-accent text-sm font-black text-white">
-              BG
+          <Link href="/dashboard" className="flex items-center gap-2.5">
+            <span className="text-[26px]">
+              <Logo wordmarkClass="text-white" sub={null} />
             </span>
             <span className="leading-tight">
-              <span className="block text-sm font-bold text-white">Better Grow</span>
+              <span className="block text-[10px] font-semibold uppercase tracking-[0.18em] text-white/80">
+                Bettergrow Holding
+              </span>
               <span className="block text-[11px] text-white/60">60-Day Pilot</span>
             </span>
           </Link>

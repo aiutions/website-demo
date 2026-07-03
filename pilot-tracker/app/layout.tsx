@@ -8,8 +8,8 @@ const geistSans = Geist({
 });
 
 export const metadata: Metadata = {
-  title: "Better Grow · Pilot Tracker",
-  description: "60-day sales pilot tracker for Better Grow",
+  title: "BGH · Pilot Tracker",
+  description: "60-day sales pilot tracker for BGH — Bettergrow Holding",
 };
 
 export const viewport: Viewport = {
